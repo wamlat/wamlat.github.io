@@ -28,19 +28,15 @@
   mathematician<span class="g">.</span>
 </p>
 
-<div class="layout-md text-lg space-y-14">
-  <div class="space-y-5">
-    <p>I like learning.</p>
-  </div>
+<div class="layout-md text-lg space-y-5">
+  <p>I like learning.</p>
 
-  <div class="space-y-5">
-    <p>
-      I am currently working on my startup. Previously, I studied math and CS at
-      Harvard.
-    </p>
+  <p>
+    I am currently working on my startup. Previously, I studied math and CS at
+    Harvard.
+  </p>
 
-    <p>Other interests: reading, running, cats, baking, and rhythm games.</p>
-  </div>
+  <p>Other interests: reading, running, cats, baking, and rhythm games.</p>
 </div>
 
 <style lang="postcss">
