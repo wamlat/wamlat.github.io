@@ -10,7 +10,10 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/chart.js@4.6.2/dist/chart.umd.min.js"
+    ></script>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -136,7 +139,7 @@
               <span class="status-label">Crossings</span>
               <span id="point-count" class="status-value">&mdash;</span>
             </div>
-            <div id="warning" class="warning hidden"></div>
+            <div id="warning" class="warning hidden" role="status"></div>
           </div>
 
           <div class="equation">
@@ -163,8 +166,8 @@
             <canvas id="chart"></canvas>
           </div>
           <div class="chart-caption">
-            Poincaré section &mdash; successive intersections of the trajectory
-            with the <em>y</em>&thinsp;=&thinsp;0 hyperplane
+            Poincaré section &mdash; upward crossings of the trajectory through
+            the <em>y</em>&thinsp;=&thinsp;0 plane
           </div>
         </main>
       </div>
@@ -174,6 +177,7 @@
       </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script defer src="solver.js"></script>
+    <script defer src="script.js"></script>
   </body>
 </html>

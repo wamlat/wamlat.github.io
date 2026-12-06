@@ -44,8 +44,6 @@
 <Seo title="Sohum Sukhatankar – Projects" description="I just like learning." />
 
 <section class="layout-md py-12">
-  <h2 class="heading2">Open Source</h2>
-
   <p class="text-lg mb-4">
     I like to build cool software projects and share them with the world. Doing
     lets me develop technical skills, explore new topics, and make tools that

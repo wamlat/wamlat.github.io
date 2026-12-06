@@ -1,5 +1,3 @@
-const API_URL = "https://poincare-map-backend.onrender.com";
-
 const aSlider = document.getElementById("param-a");
 const bSlider = document.getElementById("param-b");
 const cSlider = document.getElementById("param-c");
@@ -17,8 +15,12 @@ function syncInputs(slider, numInput) {
     debouncedUpdate();
   });
   numInput.addEventListener("input", () => {
+    if (!numInput.value || !numInput.validity.valid) return;
     slider.value = numInput.value;
     debouncedUpdate();
+  });
+  numInput.addEventListener("change", () => {
+    numInput.value = slider.value;
   });
 }
 
@@ -26,7 +28,7 @@ syncInputs(aSlider, aNum);
 syncInputs(bSlider, bNum);
 syncInputs(cSlider, cNum);
 
-// Debounce to avoid spamming requests while sliding
+// Wait until the slider settles before computing the next section.
 let debounceTimer;
 function debouncedUpdate() {
   clearTimeout(debounceTimer);
@@ -135,63 +137,31 @@ const chart = new Chart(ctx, {
   },
 });
 
-let abortController = null;
+const generateSection = createPoincareSolver(({ points, diverged }) => {
+  chart.data.datasets[0].data = points.map(({ x, z }) => ({ x, y: z }));
+  chart.update();
+  pointCount.textContent = points.length.toLocaleString();
+  loading.classList.add("hidden");
 
-async function updateChart() {
-  if (abortController) abortController.abort();
-  abortController = new AbortController();
+  if (diverged) {
+    warning.textContent = "Trajectory diverged for these parameters.";
+    warning.classList.remove("hidden");
+  } else if (points.length === 0) {
+    warning.textContent =
+      "No crossings detected for these parameters. Try adjusting c.";
+    warning.classList.remove("hidden");
+  }
+});
 
+function updateChart() {
+  clearTimeout(debounceTimer);
   loading.classList.remove("hidden");
   warning.classList.add("hidden");
-
-  try {
-    const res = await fetch(`${API_URL}/generate`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        a: parseFloat(aSlider.value),
-        b: parseFloat(bSlider.value),
-        c: parseFloat(cSlider.value),
-      }),
-      signal: abortController.signal,
-    });
-
-    const data = await res.json();
-
-    let points, diverged, count;
-    if (Array.isArray(data)) {
-      points = data;
-      diverged = false;
-      count = data.length;
-    } else {
-      points = data.points;
-      diverged = data.diverged;
-      count = data.count;
-    }
-
-    chart.data.datasets[0].data = points.map((p) => ({ x: p.x, y: p.z }));
-    chart.update();
-
-    pointCount.textContent = count.toLocaleString();
-
-    if (diverged) {
-      warning.textContent =
-        "Trajectory diverged \u2014 system unstable for these parameters. Showing partial results.";
-      warning.classList.remove("hidden");
-    } else if (count === 0) {
-      warning.textContent =
-        "No crossings detected for these parameters. Try adjusting c.";
-      warning.classList.remove("hidden");
-    }
-  } catch (err) {
-    if (err.name !== "AbortError") {
-      warning.textContent = "Could not reach the server. Is the backend up?";
-      warning.classList.remove("hidden");
-      pointCount.textContent = "\u2014";
-    }
-  } finally {
-    loading.classList.add("hidden");
-  }
+  generateSection(
+    aSlider.valueAsNumber,
+    bSlider.valueAsNumber,
+    cSlider.valueAsNumber
+  );
 }
 
-window.addEventListener("load", updateChart);
+updateChart();
