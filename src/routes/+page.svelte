@@ -35,10 +35,8 @@
 
   <div class="space-y-5">
     <p>
-      Earlier this year, I completed my sophomore year at Harvard, where I
-      studied mathematics, statistics, and computer science. In the past, I was
-      a member of the WOLF (linguistic fieldwork) lab and wrote for the Crimson.
-      Currently, I am on leave working on my startup! 🤫
+      I am currently working on my startup. Previously, I studied math and CS at
+      Harvard.
     </p>
 
     <p>Other interests: reading, running, cats, baking, and rhythm games.</p>
